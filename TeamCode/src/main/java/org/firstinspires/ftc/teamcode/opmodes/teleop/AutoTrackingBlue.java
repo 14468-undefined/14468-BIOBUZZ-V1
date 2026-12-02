@@ -15,6 +15,8 @@ import org.firstinspires.ftc.teamcode.util.FieldState;
 
 import static com.pedropathing.ivy.commands.Commands.*;
 import static dev.nextftc.units.Units.RotationsPerMinute;
+import static org.firstinspires.ftc.teamcode.util.Constants.TurretConstants.POLLEN_BLUE_GARDEN_ZERO_DEG;
+import static org.firstinspires.ftc.teamcode.util.Constants.TurretConstants.POLLEN_BLUE_LOADING_ZERO_DEG;
 
 @NextTeleop(name = "Grayson BLUE")
 public class AutoTrackingBlue extends NextOpMode {
@@ -57,6 +59,7 @@ public class AutoTrackingBlue extends NextOpMode {
     @Override
     public void start() {
 
+
         // Get initial pose
         x = robot.getFollower().pose().x();
         y = robot.getFollower().pose().y();
@@ -74,7 +77,12 @@ public class AutoTrackingBlue extends NextOpMode {
         CommandGamepad g1 = new CommandGamepad(gamepad1);
         CommandGamepad g2 = new CommandGamepad(gamepad2);
 
+
+
+        state = TurretsSubsystem.TurretState.MANUAL2;
+
         robot.init().schedule();
+
 
         // Restore autonomous ending pose
         robot.getFollower().setPose(
@@ -84,10 +92,12 @@ public class AutoTrackingBlue extends NextOpMode {
         );
 
         robot.turrets.setState(
-                TurretsSubsystem.TurretState.MANUAL2
+                TurretsSubsystem.TurretState.OFF
         ).schedule();
 
-        state = TurretsSubsystem.TurretState.MANUAL2;
+        state = TurretsSubsystem.TurretState.OFF;
+
+
 
         // -------------------------
         // INTAKE
@@ -176,7 +186,7 @@ public class AutoTrackingBlue extends NextOpMode {
         // -------------------------
 
         g1.leftTrigger().isOver(0.1).onTrue(
-                robot.turrets.setState(state)
+                instant(() -> robot.turrets.setTurretState(state))
         );
 
         g1.leftTrigger().isOver(0.2).onFalse(
@@ -212,23 +222,24 @@ public class AutoTrackingBlue extends NextOpMode {
         );
 
         //change offsets
+        //figure out which way
 
-        g2.dpadLeft().onTrue(
+        g2.dpadUp().onTrue(
                 instant(() -> {
                     if (y > 70) {
                         robot.turrets.changeBlueGardenOffsets(-2);
                     } else {
-                        robot.turrets.changeBlueLZOffsets(-2);
+                        robot.turrets.changeBlueLZOffsets(2);
                     }
                 })
         );
 
-        g2.dpadRight().onTrue(
+        g2.dpadDown().onTrue(
                 instant(() -> {
                     if (y > 70) {
                         robot.turrets.changeBlueGardenOffsets(2);
                     } else {
-                        robot.turrets.changeBlueLZOffsets(2);
+                        robot.turrets.changeBlueLZOffsets(-2);
                     }
                 })
         );
@@ -304,14 +315,23 @@ public class AutoTrackingBlue extends NextOpMode {
                 shooterMultiplier
         );
 
+            telemetry.addData(
+                    " garden Offset",
+                    POLLEN_BLUE_GARDEN_ZERO_DEG
+            );
+            telemetry.addData(
+                    " loading zone Offset",
+                    POLLEN_BLUE_LOADING_ZERO_DEG
+            );
+
         telemetry.addData(
                 "Turret Degrees",
                 robot.turrets.getPollenTurretTargetAngle()
         );
 
         telemetry.addData(
-                "Difference",
-                heading - robot.turrets.getPollenTurretTargetAngle()
+                "state",
+                robot.turrets.getTurretState()
         );
 
         telemetry.addData(

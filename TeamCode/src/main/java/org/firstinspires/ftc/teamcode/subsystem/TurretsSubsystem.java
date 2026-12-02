@@ -83,6 +83,7 @@ public class TurretsSubsystem implements Mechanism {
     public void setTurretState(TurretState turretState) {
         this.turretState = turretState;
     }
+    public TurretState getTurretState() { return turretState; }
     public Command setState(TurretState s) {
         return instant(() -> setTurretState(s));
     }

@@ -4,8 +4,8 @@ import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 
-import dev.nextftc.robot.opmode.NextTeleop;
 import dev.nextftc.robot.opmode.NextOpMode;
+import dev.nextftc.robot.opmode.NextTeleop;
 import dev.nextftc.robot.triggers.CommandGamepad;
 import dev.nextftc.robot.triggers.Trigger;
 
@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.util.FieldState;
 import static com.pedropathing.ivy.commands.Commands.*;
 import static dev.nextftc.units.Units.RotationsPerMinute;
 
-@NextTeleop(name = "Grayson  RED")
+@NextTeleop(name = "Grayson RED")
 public class AutoTrackingRed extends NextOpMode {
 
     private final BaseRobot robot;
@@ -83,11 +83,12 @@ public class AutoTrackingRed extends NextOpMode {
                 )
         );
 
+        // Initialize turret state
         robot.turrets.setState(
-                TurretsSubsystem.TurretState.MANUAL2
+                TurretsSubsystem.TurretState.OFF
         ).schedule();
 
-        state = TurretsSubsystem.TurretState.MANUAL2;
+        state = TurretsSubsystem.TurretState.OFF;
 
         // -------------------------
         // INTAKE
@@ -140,9 +141,11 @@ public class AutoTrackingRed extends NextOpMode {
         g1.dpadRight().onTrue(
                 instant(() -> shooterMultiplier = 1000.0)
         );
+
         g1.dpadLeft().onTrue(
                 instant(() -> shooterMultiplier = 1.0)
         );
+
         // -------------------------
         // FLOWER
         // -------------------------
@@ -162,12 +165,13 @@ public class AutoTrackingRed extends NextOpMode {
         g1.b().onTrue(relocalize());
 
         // -------------------------
-        // STATES
-        // ----
+        // TURRET STATES
+        // -------------------------
 
         g1.x().onTrue(
                 instant(() -> state = TurretsSubsystem.TurretState.MANUAL2)
         );
+
         g1.b().onTrue(
                 instant(() -> state = TurretsSubsystem.TurretState.AUTO)
         );
@@ -177,7 +181,7 @@ public class AutoTrackingRed extends NextOpMode {
         // -------------------------
 
         g1.leftTrigger().isOver(0.1).onTrue(
-                robot.turrets.setState(state)
+                instant(() -> robot.turrets.setTurretState(state))
         );
 
         g1.leftTrigger().isOver(0.2).onFalse(
@@ -211,28 +215,31 @@ public class AutoTrackingRed extends NextOpMode {
         g1.rightTrigger().isOver(0.2).onFalse(
                 robot.transfer.setSpeed(TransferSubsystem.TransferState.OFF)
         );
-        g2.dpadLeft().onTrue(
+
+        // -------------------------
+        // RED TURRET OFFSET ADJUSTMENT
+        // -------------------------
+
+        g2.dpadUp().onTrue(
                 instant(() -> {
                     if (y < 70) {
-                        robot.turrets.changeRedGardenOffsets(-2);
+                        robot.turrets.changeRedGardenOffsets(2);
                     } else {
                         robot.turrets.changeRedLZOffsets(-2);
                     }
                 })
         );
 
-        g2.dpadRight().onTrue(
+        g2.dpadDown().onTrue(
                 instant(() -> {
                     if (y < 70) {
-                        robot.turrets.changeRedGardenOffsets(2);
+                        robot.turrets.changeRedGardenOffsets(-2);
                     } else {
                         robot.turrets.changeRedLZOffsets(2);
                     }
                 })
         );
-
     }
-
 
     @Override
     public void periodic() {
@@ -264,7 +271,7 @@ public class AutoTrackingRed extends NextOpMode {
 
         x = robotPose.x();
         y = robotPose.y();
-        heading = Math.toDegrees(robotPose.heading());
+        heading = robotPose.heading();
 
         // -------------------------
         // AUTOMATIC SCORING SIDE
@@ -291,7 +298,7 @@ public class AutoTrackingRed extends NextOpMode {
 
         telemetry.addData("Robot X", x);
         telemetry.addData("Robot Y", y);
-        telemetry.addData("Robot Heading", heading);
+        telemetry.addData("Robot Heading", Math.toDegrees(heading));
 
         telemetry.addData(
                 "Scoring Side",
@@ -310,7 +317,8 @@ public class AutoTrackingRed extends NextOpMode {
 
         telemetry.addData(
                 "Difference",
-                heading - robot.turrets.getPollenTurretTargetAngle()
+                Math.toDegrees(heading) -
+                        robot.turrets.getPollenTurretTargetAngle()
         );
 
         telemetry.addData(

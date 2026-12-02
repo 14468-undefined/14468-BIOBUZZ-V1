@@ -45,7 +45,7 @@ public class GraysonTele extends NextOpMode {
 
         robot.getFollower().setPose(AutoToTeleopPoseStorage.getEndPoseOr(new Pose(0, 0, 0)));
 
-        robot.turrets.setState(TurretsSubsystem.TurretState.MANUAL2).schedule();
+        //robot.turrets.setState(TurretsSubsystem.TurretState.MANUAL2).schedule();
         //intake
         g1.rightBumper().onTrue(robot.intake.setSpeed(IntakeSubsystem.IntakeState.FORWARD));
         g1.rightBumper().onTrue(robot.transfer.setSpeed(TransferSubsystem.TransferState.REVERSE));
