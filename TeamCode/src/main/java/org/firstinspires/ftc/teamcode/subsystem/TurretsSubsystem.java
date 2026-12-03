@@ -67,7 +67,7 @@ public class TurretsSubsystem implements Mechanism {
     private double pollenPosition = 0.5;
     private double nectarPosition = 0.5;
 
-    private double pollenPoseCustom = 0.5;
+    private double pollenPoseCustom = 0.54;
 
     private final FieldState fieldState;
 

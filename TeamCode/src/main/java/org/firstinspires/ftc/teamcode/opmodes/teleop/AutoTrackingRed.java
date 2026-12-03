@@ -131,11 +131,11 @@ public class AutoTrackingRed extends NextOpMode {
         // -------------------------
 
         g1.dpadUp().onTrue(
-                instant(() -> shooterMultiplier += 0.03)
+                instant(() -> shooterMultiplier += 0.015)
         );
 
         g1.dpadDown().onTrue(
-                instant(() -> shooterMultiplier -= 0.03)
+                instant(() -> shooterMultiplier -= 0.015)
         );
 
         g1.dpadRight().onTrue(
@@ -168,8 +168,11 @@ public class AutoTrackingRed extends NextOpMode {
         // TURRET STATES
         // -------------------------
 
-        g1.x().onTrue(
+        g2.y().onTrue(
                 instant(() -> state = TurretsSubsystem.TurretState.MANUAL2)
+        );
+        g2.a().onTrue(
+                instant(() -> state = TurretsSubsystem.TurretState.AUTO)
         );
 
         g1.b().onTrue(

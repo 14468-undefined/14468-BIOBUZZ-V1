@@ -64,11 +64,11 @@ public class GraysonTele extends NextOpMode {
 
 
         g1.dpadUp().onTrue(
-                instant(() -> shooterMultiplier += 0.03)
+                instant(() -> shooterMultiplier += 0.015)
         );
 
         g1.dpadDown().onTrue(
-                instant(() -> shooterMultiplier -= 0.03)
+                instant(() -> shooterMultiplier -= 0.015)
         );
 
         g1.dpadRight().onTrue(

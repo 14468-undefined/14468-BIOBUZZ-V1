@@ -31,8 +31,8 @@ public class FlowerSubsystem implements Mechanism {
         return flowerState;
     }
     private final double tuning_manual = 0;
-    private final double DOWN = 0.39;//TODO: Tune
-    private final double UP = .87;//TODO: Tune
+    private final double DOWN = 0.45;//TODO: Tune
+    private final double UP = .9;//TODO: Tune
 
 
 
