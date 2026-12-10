@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.util.FieldState;
 
 import static com.pedropathing.ivy.commands.Commands.*;
 import static dev.nextftc.units.Units.RotationsPerMinute;
+import static org.firstinspires.ftc.teamcode.util.Constants.TurretConstants.*;
 
 @NextTeleop(name = "Grayson RED")
 public class AutoTrackingRed extends NextOpMode {
@@ -338,6 +339,14 @@ public class AutoTrackingRed extends NextOpMode {
                         .getPollenShooter()
                         .getEncoderVelocity()
                         .into(RotationsPerMinute)
+        );
+        telemetry.addData(
+                " garden Offset",
+                POLLEN_RED_GARDEN_ZERO_DEG
+        );
+        telemetry.addData(
+                " loading zone Offset",
+                POLLEN_RED_LOADING_ZERO_DEG
         );
 
         telemetry.update();

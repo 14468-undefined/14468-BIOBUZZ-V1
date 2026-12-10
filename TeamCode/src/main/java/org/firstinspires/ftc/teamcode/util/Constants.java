@@ -57,18 +57,18 @@ public final class Constants{
 
        public static double SERVO_RANGE_DEG = 255.0;
 
-        public static double POLLEN_MIN_POS = 0.47;
+        public static double POLLEN_MIN_POS = 0.48;
         public static double POLLEN_CENTER_POS = 0.54;
-        public static double POLLEN_MAX_POS = 0.61;
+        public static double POLLEN_MAX_POS = 0.62;
 
         public static double POLLEN_MIN_DEG = -30.0;
         public static double POLLEN_MAX_DEG = 30.0;
 
         public static double POLLEN_BLUE_GARDEN_ZERO_DEG = 8.0;
-        public static double POLLEN_BLUE_LOADING_ZERO_DEG = -15.0;
+        public static double POLLEN_BLUE_LOADING_ZERO_DEG = -16.0;
 
         public static double POLLEN_RED_LOADING_ZERO_DEG = 8.0;
-        public static double POLLEN_RED_GARDEN_ZERO_DEG = -15.0;
+        public static double POLLEN_RED_GARDEN_ZERO_DEG = -16.0;
         //greater number = further left
 
 
