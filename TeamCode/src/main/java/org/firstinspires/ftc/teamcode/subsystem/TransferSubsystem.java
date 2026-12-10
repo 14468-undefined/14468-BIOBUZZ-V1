@@ -19,12 +19,13 @@ public class TransferSubsystem implements Mechanism {
         SHOOT,
         OFF,
         CUSTOM,
-        TUNING
+        TUNING,
+        AUTOSHOOT
     }
 
     private final double transferNormal = 0.5;
     private final double transferShoot = 1.0;
-    private final double autoShoot = 1.0;
+    private final double autoShoot = .7;
     private final double reverse = -1;
     private final double off = 0.0;
     private double custom = 0.5;
@@ -77,7 +78,9 @@ public class TransferSubsystem implements Mechanism {
             case TUNING:
                 transferMotor.setThrottle(Constants.IntakeConstants.TRANSFER_TUNING_POWER);
                 break;
-
+            case AUTOSHOOT:
+                transferMotor.setThrottle(autoShoot);
+                break;
 
             case CUSTOM:
                 transferMotor.setThrottle(custom);

@@ -63,7 +63,7 @@ public class Runnables {
                 robot.moveToPoint(paths.shootParkAutoPoses.path1()),
                 robot.flower.setPose(FlowerSubsystem.FlowerState.DOWN),
                 waitMs(2000),
-                robot.transfer.setSpeed(TransferSubsystem.TransferState.SHOOT),
+                robot.transfer.setSpeed(TransferSubsystem.TransferState.AUTOSHOOT),
                 robot.intake.setSpeed(IntakeSubsystem.IntakeState.SHOOT),
                 waitMs(3000),
                 robot.transfer.setSpeed(TransferSubsystem.TransferState.OFF),
@@ -93,7 +93,7 @@ public class Runnables {
 
 /// SHOOT
 				waitMs(2000),
-				robot.transfer.setSpeed(TransferSubsystem.TransferState.SHOOT),
+				robot.transfer.setSpeed(TransferSubsystem.TransferState.AUTOSHOOT),
 				robot.intake.setSpeed(IntakeSubsystem.IntakeState.SHOOT),
 				waitMs(3000),
 				robot.flower.setPose(FlowerSubsystem.FlowerState.UP),
@@ -132,7 +132,7 @@ public class Runnables {
 
 /// SHOOT
 				waitMs(2000),
-				robot.transfer.setSpeed(TransferSubsystem.TransferState.SHOOT),
+				robot.transfer.setSpeed(TransferSubsystem.TransferState.AUTOSHOOT),
 				robot.intake.setSpeed(IntakeSubsystem.IntakeState.SHOOT),
 				waitMs(3000),
                 robot.flower.setPose(FlowerSubsystem.FlowerState.UP),
@@ -176,7 +176,7 @@ public class Runnables {
 				robot.moveToPoint(paths.oneTipPoses.cornerToShot()),
 
 				waitMs(2000),
-				robot.transfer.setSpeed(TransferSubsystem.TransferState.SHOOT),
+				robot.transfer.setSpeed(TransferSubsystem.TransferState.AUTOSHOOT),
 				robot.intake.setSpeed(IntakeSubsystem.IntakeState.SHOOT),
 				waitMs(3000),
 				robot.transfer.setSpeed(TransferSubsystem.TransferState.OFF),
@@ -204,7 +204,7 @@ public class Runnables {
 /// SHOOT
 				robot.flower.setPose(FlowerSubsystem.FlowerState.DOWN),
 				waitMs(1500),
-				robot.transfer.setSpeed(TransferSubsystem.TransferState.SHOOT),
+				robot.transfer.setSpeed(TransferSubsystem.TransferState.AUTOSHOOT),
 				robot.intake.setSpeed(IntakeSubsystem.IntakeState.SHOOT),
 				waitMs(3000),
 				robot.transfer.setSpeed(TransferSubsystem.TransferState.OFF),
@@ -262,7 +262,7 @@ public class Runnables {
 
 				/// /SHOOOT
 				waitMs(1000),
-				robot.transfer.setSpeed(TransferSubsystem.TransferState.SHOOT),
+				robot.transfer.setSpeed(TransferSubsystem.TransferState.AUTOSHOOT),
 				robot.intake.setSpeed(IntakeSubsystem.IntakeState.SHOOT),
 				waitMs(3000),
 				robot.transfer.setSpeed(TransferSubsystem.TransferState.OFF),
@@ -305,7 +305,7 @@ public class Runnables {
 
 
 				waitMs(1000),
-				robot.transfer.setSpeed(TransferSubsystem.TransferState.SHOOT),
+				robot.transfer.setSpeed(TransferSubsystem.TransferState.AUTOSHOOT),
 				robot.intake.setSpeed(IntakeSubsystem.IntakeState.SHOOT),
 				waitMs(3000),
 				robot.transfer.setSpeed(TransferSubsystem.TransferState.OFF),
@@ -322,7 +322,7 @@ public class Runnables {
 				robot.moveToPoint(paths.oneTipPoses.flowerToMid()),
 				robot.moveToPoint(paths.oneTipPoses.toFarShot()),
 
-                robot.transfer.setSpeed(TransferSubsystem.TransferState.SHOOT),
+                robot.transfer.setSpeed(TransferSubsystem.TransferState.AUTOSHOOT),
                 robot.intake.setSpeed(IntakeSubsystem.IntakeState.SHOOT),
                 waitMs(3000),
                 robot.transfer.setSpeed(TransferSubsystem.TransferState.OFF),
@@ -342,7 +342,7 @@ public class Runnables {
                 robot.flower.setPose(FlowerSubsystem.FlowerState.UP),
                 robot.moveToPoint(paths.oneTipPoses.farFlowerToShot()),
 
-                robot.transfer.setSpeed(TransferSubsystem.TransferState.SHOOT),
+                robot.transfer.setSpeed(TransferSubsystem.TransferState.AUTOSHOOT),
                 robot.intake.setSpeed(IntakeSubsystem.IntakeState.SHOOT),
                 waitMs(3000),
                 robot.transfer.setSpeed(TransferSubsystem.TransferState.OFF),
